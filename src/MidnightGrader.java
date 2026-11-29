@@ -21,6 +21,8 @@ public class MidnightGrader {
             String answer = fields[1].trim();
             studentAnswers.put(questionNumber, answer);
         }
+	var reportRows = new java.util.ArrayList<String>();
+	reportRows.add("question,expected,student,status");
 	int correct = 0;
 	for (int question : new java.util.TreeSet<>(answerKey.keySet())) {
 	    String expected = answerKey.get(question);
@@ -34,9 +36,11 @@ public class MidnightGrader {
             } else {
                 status = "incorrect";
             }
+	    reportRows.add(question + "," + expected + "," + actual + "," + status);
             System.out.println("Q" + question + ": " + status);
 	}
 	int total = answerKey.size();
 	System.out.printf("Score: %d/%d (%.0f%%)%n", correct, total, 100.0 * correct / total);
+	Files.write(Path.of("output/results.csv"), reportRows);
     }
 }
