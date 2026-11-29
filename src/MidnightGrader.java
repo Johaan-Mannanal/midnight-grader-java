@@ -21,7 +21,22 @@ public class MidnightGrader {
             String answer = fields[1].trim();
             studentAnswers.put(questionNumber, answer);
         }
-        System.out.println("Key: " + answerKey.get(2));
-        System.out.println("Student: " + studentAnswers.get(2));
+	int correct = 0;
+	for (int question : new java.util.TreeSet<>(answerKey.keySet())) {
+	    String expected = answerKey.get(question);
+	    String actual = studentAnswers.getOrDefault(question, "");
+            String status;
+            if (actual.isEmpty()) {
+                status = "unanswered";
+            } else if (expected.equals(actual)) {
+                status = "correct";
+                correct++;
+            } else {
+                status = "incorrect";
+            }
+            System.out.println("Q" + question + ": " + status);
+	}
+	int total = answerKey.size();
+	System.out.printf("Score: %d/%d (%.0f%%)%n", correct, total, 100.0 * correct / total);
     }
 }
