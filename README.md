@@ -1,6 +1,22 @@
 # Midnight Grader
 
-Midnight Grader checks a practice quiz against an answer key so you can see which questions to revisit. It prints a score in the terminal and saves a CSV with the expected answer, your answer, and the result for each question. The quiz files and reports stay on your computer.
+Midnight Grader grades multiple-choice practice quizzes and saves a report for each attempt.
+
+## The Problem
+
+A score of 3/4 tells you that you missed one question. To decide what to study next, you need to know which question it was and whether you picked the wrong answer or skipped it.
+
+## How It Works
+
+The grader reads the answer key once and looks up each student answer by question number, so the rows can arrive in any order. It prints the score in the terminal and saves the expected answer, student answer, and result for each question. You can grade several attempts against the same key in one run.
+
+![How Midnight Grader reads, checks, and scores a quiz](docs/system-diagram.png)
+
+## Tech Stack
+
+- Java 21 and the Java standard library for reading files, matching answers, and writing reports.
+- Local CSV files for the answer key, quiz attempts, and grading reports.
+- Git and GitHub for version control and sharing the project.
 
 ## Run the sample quiz
 
@@ -50,10 +66,6 @@ java src/MidnightGrader.java examples/answer-key.csv examples/student-answers.cs
 ```
 
 Both samples score 3/4. The first report, `output/results-1.csv`, shows the wrong answer on question 2. The second, `output/results-2.csv`, shows question 3 as unanswered. You can add more student files to the same command. Reports are numbered in the order you list the files.
-
-## System diagram
-
-![How Midnight Grader reads, checks, and scores a quiz](docs/system-diagram.png)
 
 ## Roadmap
 
