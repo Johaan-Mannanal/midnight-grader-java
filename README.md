@@ -80,4 +80,4 @@ Both samples score 3/4. The first report, `output/results-1.csv`, shows the wron
 
 ## Demo
 
-Video walkthrough pending.
+[Watch the Midnight Grader walkthrough](https://youtu.be/vezBbjXM7FY) (3 minutes).
