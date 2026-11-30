@@ -5,7 +5,11 @@ import java.util.HashMap;
 
 public class MidnightGrader {
     public static void main(String[] args) throws java.io.IOException {
-        var keyPath = Path.of("examples/answer-key.csv");
+        if (args.length != 0 && args.length != 2) {
+            System.out.println("Usage: provide an answer-key CSV and a student-answers CSV, or no arguments for the samples.");
+            return;
+        }
+        var keyPath = Path.of(args.length == 2 ? args[0] : "examples/answer-key.csv");
         if (Files.notExists(keyPath)) {
             System.out.println("Missing answer key: " + keyPath);
             return;
@@ -44,7 +48,7 @@ public class MidnightGrader {
             System.out.println("Answer key has no questions.");
             return;
         }
-        var studentPath = Path.of("examples/student-answers.csv");
+        var studentPath = Path.of(args.length == 2 ? args[1] : "examples/student-answers.csv");
         if (Files.notExists(studentPath)) {
             System.out.println("Missing student file: " + studentPath);
             return;
