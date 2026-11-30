@@ -5,11 +5,11 @@ import java.util.HashMap;
 
 public class MidnightGrader {
     public static void main(String[] args) throws java.io.IOException {
-        if (args.length != 0 && args.length != 2) {
-            System.out.println("Usage: provide an answer-key CSV and a student-answers CSV, or no arguments for the samples.");
+	if (args.length == 1) {
+	    System.out.println("Usage: provide an answer-key CSV followed by one or more student CSVs.");
             return;
         }
-        var keyPath = Path.of(args.length == 2 ? args[0] : "examples/answer-key.csv");
+        var keyPath = Path.of(args.length > 0 ? args[0] : "examples/answer-key.csv");
         if (Files.notExists(keyPath)) {
             System.out.println("Missing answer key: " + keyPath);
             return;
@@ -48,7 +48,21 @@ public class MidnightGrader {
             System.out.println("Answer key has no questions.");
             return;
         }
-        var studentPath = Path.of(args.length == 2 ? args[1] : "examples/student-answers.csv");
+        if (args.length <= 2) {
+            var studentPath = Path.of(args.length == 2 ? args[1] : "examples/student-answers.csv");
+            gradeStudent(answerKey, studentPath, Path.of("output/results.csv"));
+            return;
+        }
+
+        for (int i = 1; i < args.length; i++) {
+            var reportPath = Path.of("output/results-" + i + ".csv");
+            System.out.println(args[i] + " -> " + reportPath);
+            gradeStudent(answerKey, Path.of(args[i]), reportPath);
+        }
+    }
+
+    private static void gradeStudent(HashMap<Integer, String> answerKey,
+                                     Path studentPath, Path reportPath) throws java.io.IOException {
         if (Files.notExists(studentPath)) {
             System.out.println("Missing student file: " + studentPath);
             return;
@@ -99,6 +113,6 @@ public class MidnightGrader {
 	}
 	int total = answerKey.size();
 	System.out.printf("Score: %d/%d (%.0f%%)%n", correct, total, 100.0 * correct / total);
-	Files.write(Path.of("output/results.csv"), reportRows);
+        Files.write(reportPath, reportRows);
     }
 }
